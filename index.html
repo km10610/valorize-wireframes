@@ -970,7 +970,59 @@
 
 <!-- ============================================================ -->
 <h2 class="doc-h2">画面 2 — プレイグラウンド<span class="status-badge new">新規</span></h2>
-<p class="doc-h2-sub">1 社向けに AI 出力を試作・検証する単発ビュー。現状の Quick Generate を発展。納得したらキャンペーンへ転送</p>
+<p class="doc-h2-sub">本番送信前に「1 社で AI 出力を試作・検証」する独立ビュー。本送信せずに文面・トーン・チャネル相性だけ詰める</p>
+
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin: 16px 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+  <div>
+    <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--accent); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px;">
+      <svg class="ic sm"><use href="#i-flask"/></svg>いつ使う？
+    </div>
+    <ul style="margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); line-height: 1.8;">
+      <li><strong>新しい商材・訴求の試作</strong>: 「この製品ならどんなメールが生成されるか」を 1 通だけ作って確認</li>
+      <li><strong>テンプレ調整</strong>: トーン / 長さ / CTA を変えて生成し、納得したらキャンペーンに転送</li>
+      <li><strong>難しい 1 社の個別チューニング</strong>: 大型案件など、AI 出力をベースに手作業で詰めたい</li>
+      <li><strong>チャネル相性チェック</strong>: メール vs. 問い合わせフォーム、どちらが届くかを切り替えてプレビュー</li>
+    </ul>
+  </div>
+  <div>
+    <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--primary-2); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px;">
+      <svg class="ic sm"><use href="#i-shuffle"/></svg>キャンペーンとの使い分け
+    </div>
+    <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+      <thead>
+        <tr style="border-bottom: 1px solid var(--line);">
+          <th style="text-align: left; padding: 6px 0; font-weight: 600; color: var(--ink-3);"></th>
+          <th style="text-align: left; padding: 6px 8px; font-weight: 600; color: var(--accent);">プレイグラウンド</th>
+          <th style="text-align: left; padding: 6px 0; font-weight: 600; color: var(--primary-2);">キャンペーン</th>
+        </tr>
+      </thead>
+      <tbody style="color: var(--ink-2);">
+        <tr><td style="padding: 5px 0;">対象数</td><td style="padding: 5px 8px;">1 社</td><td>1 〜 数百社</td></tr>
+        <tr><td style="padding: 5px 0;">本送信</td><td style="padding: 5px 8px;">なし (テスト送信のみ)</td><td>あり</td></tr>
+        <tr><td style="padding: 5px 0;">保存</td><td style="padding: 5px 8px;">下書き or 転送</td><td>Firestore 永続化</td></tr>
+        <tr><td style="padding: 5px 0;">処理</td><td style="padding: 5px 8px;">同期 (画面内即時)</td><td>非同期 (Cloud Function)</td></tr>
+        <tr><td style="padding: 5px 0;">トラッキング</td><td style="padding: 5px 8px;">なし</td><td>open / click / 予約</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="background: #fafbfc; border: 1px dashed var(--line-2); border-radius: 12px; padding: 18px 22px; margin-bottom: 20px;">
+  <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 14px;">
+    <svg class="ic sm"><use href="#i-arrow-right"/></svg>典型フロー
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px;">
+    <span class="step done"><span class="num">1</span>対象 1 社を選ぶ</span>
+    <span style="color: var(--ink-3);"><svg class="ic sm"><use href="#i-chevron-right"/></svg></span>
+    <span class="step done"><span class="num">2</span>チャネル選択</span>
+    <span style="color: var(--ink-3);"><svg class="ic sm"><use href="#i-chevron-right"/></svg></span>
+    <span class="step done"><span class="num">3</span>トーン / 長さ / CTA 調整</span>
+    <span style="color: var(--ink-3);"><svg class="ic sm"><use href="#i-chevron-right"/></svg></span>
+    <span class="step active"><span class="num">4</span>AI 生成 & プレビュー</span>
+    <span style="color: var(--ink-3);"><svg class="ic sm"><use href="#i-chevron-right"/></svg></span>
+    <span class="step"><span class="num">5</span>「キャンペーンで使う」<br>or「テスト送信」</span>
+  </div>
+</div>
 
 <div class="screen">
   <aside class="sb">
@@ -1002,8 +1054,8 @@
         <div class="icon-box"><svg class="ic xl"><use href="#i-flask"/></svg></div>
         <div>
           <h1>プレイグラウンド</h1>
-          <span class="pill-tag"><svg class="ic sm"><use href="#i-sparkle"/></svg>単発作成・検証用</span>
-          <p class="desc">1 社向けに AI の出力を試作・検証。メール / フォーム両方を 1 画面で扱う。納得したらキャンペーンに展開。</p>
+          <span class="pill-tag"><svg class="ic sm"><use href="#i-sparkle"/></svg>1 社で試作・本送信なし</span>
+          <p class="desc">「この商材ならどんなメールが生成されるか」を本送信せずに確認する場所。テンプレ調整・チャネル相性チェックの常用ツール。</p>
         </div>
       </div>
       <div class="actions">
@@ -1214,6 +1266,235 @@
       </div>
     </div>
   </main>
+</div>
+
+
+<!-- ─────── ステップごとの画面遷移 ─────── -->
+<h3 class="doc-h3" style="margin-top: 36px;">ステップごとの画面 (5 step)</h3>
+<p style="font-size: 13px; color: var(--ink-2); margin: 0 0 20px;">上の画面は Step 3 の状態。各ステップで main pane がどう変わるかを順に示す。サイドバーは共通なので省略。</p>
+
+<!-- Step 1 -->
+<div style="background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 16px;">
+  <div class="steps" style="margin-bottom: 18px;">
+    <div class="step active"><span class="num">1</span>ターゲット</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">2</span>チャネル</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">3</span>AI 生成</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">4</span>レビュー</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">5</span>送信</div>
+  </div>
+  <div class="card-head" style="margin-bottom: 14px;">
+    <div class="icon-box blue"><svg class="ic"><use href="#i-package"/></svg></div>
+    <div class="ttl">対象リストを選ぶ</div>
+    <div class="right" style="display: flex; gap: 6px;">
+      <button class="btn sm"><svg class="ic sm"><use href="#i-filter"/></svg>フィルタ</button>
+      <button class="btn sm">CSV 取込</button>
+    </div>
+  </div>
+  <div class="row-list">
+    <div class="row head">
+      <div class="col tight" style="width: 28px;"></div>
+      <div class="col flex-2">企業名</div>
+      <div class="col">業種</div>
+      <div class="col tight" style="width: 80px;">メアド</div>
+      <div class="col tight" style="width: 70px;">Web</div>
+      <div class="col tight" style="width: 80px;">マッチング</div>
+    </div>
+    <div class="row" style="background: var(--primary-soft);">
+      <div class="col tight" style="width: 28px;"><span style="display: inline-block; width: 14px; height: 14px; background: var(--primary); border-radius: 3px;"></span></div>
+      <div class="col flex-2"><strong>株式会社 デジタルイノベーション</strong></div>
+      <div class="col" style="color: var(--ink-3); font-size: 12px;">IT</div>
+      <div class="col tight" style="width: 80px;"><span class="tag green"><svg class="ic sm"><use href="#i-check"/></svg></span></div>
+      <div class="col tight" style="width: 70px;"><span class="tag green"><svg class="ic sm"><use href="#i-check"/></svg></span></div>
+      <div class="col tight" style="width: 80px; font-weight: 600; color: var(--green);">88</div>
+    </div>
+    <div class="row">
+      <div class="col tight" style="width: 28px;"><span style="display: inline-block; width: 14px; height: 14px; background: var(--primary); border-radius: 3px;"></span></div>
+      <div class="col flex-2">株式会社 テックソリューションズ</div>
+      <div class="col" style="color: var(--ink-3); font-size: 12px;">IT</div>
+      <div class="col tight" style="width: 80px;"><span class="tag green"><svg class="ic sm"><use href="#i-check"/></svg></span></div>
+      <div class="col tight" style="width: 70px;"><span class="tag gray">—</span></div>
+      <div class="col tight" style="width: 80px; font-weight: 600; color: var(--green);">76</div>
+    </div>
+    <div class="row">
+      <div class="col tight" style="width: 28px;"><span style="display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--line-2); border-radius: 3px;"></span></div>
+      <div class="col flex-2">株式会社 スマートワークス</div>
+      <div class="col" style="color: var(--ink-3); font-size: 12px;">人材</div>
+      <div class="col tight" style="width: 80px;"><span class="tag gray">—</span></div>
+      <div class="col tight" style="width: 70px;"><span class="tag green"><svg class="ic sm"><use href="#i-check"/></svg></span></div>
+      <div class="col tight" style="width: 80px; font-weight: 600; color: var(--amber);">62</div>
+    </div>
+  </div>
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+    <span style="font-size: 12.5px; color: var(--ink-3);">2,341 社中 156 社を選択 (うちメアドあり 103・Web あり 114)</span>
+    <button class="btn primary">次へ: チャネル<svg class="ic sm"><use href="#i-arrow-right"/></svg></button>
+  </div>
+</div>
+
+<!-- Step 2 -->
+<div style="background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 16px;">
+  <div class="steps" style="margin-bottom: 18px;">
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>ターゲット</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step active"><span class="num">2</span>チャネル</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">3</span>AI 生成</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">4</span>レビュー</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">5</span>送信</div>
+  </div>
+  <div class="card-head" style="margin-bottom: 14px;">
+    <div class="icon-box blue"><svg class="ic"><use href="#i-target"/></svg></div>
+    <div class="ttl">チャネル割り当て</div>
+  </div>
+  <p style="font-size: 12.5px; color: var(--ink-2); margin: 0 0 14px;">リードの保持情報からシステムが自動で振り分け。「両方可」リードはルールに従って 1 チャネルに寄せる。</p>
+  <div class="card-grid cols-3" style="margin-bottom: 18px;">
+    <div style="padding: 16px; background: var(--primary-soft); border-radius: 10px;">
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--primary-2); font-weight: 600;"><svg class="ic sm"><use href="#i-mail"/></svg>メールのみ可</div>
+      <div class="stat-num" style="color: var(--primary-2); font-size: 24px;">42</div>
+    </div>
+    <div style="padding: 16px; background: var(--accent-soft); border-radius: 10px;">
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); font-weight: 600;"><svg class="ic sm"><use href="#i-formfile"/></svg>フォームのみ可</div>
+      <div class="stat-num" style="color: var(--accent); font-size: 24px;">53</div>
+    </div>
+    <div style="padding: 16px; background: var(--green-soft); border-radius: 10px;">
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #065f46; font-weight: 600;"><svg class="ic sm"><use href="#i-shuffle"/></svg>両方可</div>
+      <div class="stat-num" style="color: #065f46; font-size: 24px;">61</div>
+    </div>
+  </div>
+  <div style="padding: 14px 16px; background: #fafbfc; border: 1px solid var(--line); border-radius: 10px;">
+    <div style="font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 10px;">「両方可」リードの優先チャネル</div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <span class="chan-btn active" style="font-size: 12.5px; padding: 7px 14px;"><svg class="ic sm"><use href="#i-mail"/></svg>メール優先</span>
+      <span class="chan-btn" style="font-size: 12.5px; padding: 7px 14px;"><svg class="ic sm"><use href="#i-formfile"/></svg>フォーム優先</span>
+      <span class="chan-btn" style="font-size: 12.5px; padding: 7px 14px;"><svg class="ic sm"><use href="#i-edit"/></svg>個別に指定</span>
+    </div>
+    <div style="margin-top: 10px; font-size: 11.5px; color: var(--ink-3);">→ 結果: メール 103 件 / フォーム 53 件</div>
+  </div>
+</div>
+
+<!-- Step 4 -->
+<div style="background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 16px;">
+  <div class="steps" style="margin-bottom: 18px;">
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>ターゲット</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>チャネル</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>AI 生成</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step active"><span class="num">4</span>レビュー</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step"><span class="num">5</span>送信</div>
+  </div>
+  <div class="card-head" style="margin-bottom: 14px;">
+    <div class="icon-box blue"><svg class="ic"><use href="#i-checksquare"/></svg></div>
+    <div class="ttl">生成結果のレビュー (チャネル横断)</div>
+    <div class="right" style="display: flex; gap: 6px;">
+      <span class="tag blue">すべて (156)</span>
+      <span class="tag gray">メール (103)</span>
+      <span class="tag gray">フォーム (53)</span>
+      <span class="tag amber">要確認 (7)</span>
+    </div>
+  </div>
+  <div class="split-view">
+    <div class="email-list">
+      <div class="email-list-head">
+        <div class="input" style="flex: 1; padding: 6px 10px;"><svg class="ic sm"><use href="#i-search"/></svg><span style="font-size: 12px; color: var(--ink-3);">検索 / フィルタ</span></div>
+      </div>
+      <div class="email-row selected">
+        <span class="cb"></span>
+        <div class="body">
+          <div class="co">株式会社 デジタルイノベーション</div>
+          <div class="subj">御社のDX推進を支援する…</div>
+          <div class="tags"><span class="tag blue"><svg class="ic sm"><use href="#i-mail"/></svg>メール</span><span class="tag green">generated</span></div>
+        </div>
+      </div>
+      <div class="email-row">
+        <span class="cb" style="background: var(--primary); border-color: var(--primary);"></span>
+        <div class="body">
+          <div class="co">合同会社 スマートワークス</div>
+          <div class="subj">フォーム送信内容: お問合せ…</div>
+          <div class="tags"><span class="tag purple"><svg class="ic sm"><use href="#i-formfile"/></svg>フォーム</span><span class="tag green">準備済</span></div>
+        </div>
+      </div>
+      <div class="email-row">
+        <span class="cb"></span>
+        <div class="body">
+          <div class="co">株式会社 イノベーションラボ</div>
+          <div class="subj">業務効率化のご提案</div>
+          <div class="tags"><span class="tag blue"><svg class="ic sm"><use href="#i-mail"/></svg>メール</span><span class="tag amber">要確認</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding: 18px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px;">
+        <div class="icon-box blue"><svg class="ic"><use href="#i-edit"/></svg></div>
+        <div style="flex: 1;">
+          <div style="font-size: 14px; font-weight: 600;">株式会社 デジタルイノベーション</div>
+          <div style="font-size: 12px; color: var(--ink-3);">山田 太郎 / yamada@digital-innovation.jp</div>
+        </div>
+        <span class="tag blue"><svg class="ic sm"><use href="#i-mail"/></svg>メール</span>
+      </div>
+      <div class="field" style="margin-bottom: 10px;">
+        <div class="lbl">件名</div>
+        <div class="input full">御社のDX推進を支援する新しいソリューションのご紹介</div>
+      </div>
+      <div class="field">
+        <div class="lbl">本文</div>
+        <div class="body-text" style="background: #fafbfc; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); line-height: 1.7; font-size: 12.5px; max-height: 140px; overflow: hidden;">
+          山田様<br>突然のご連絡失礼いたします。AI Sales 株式会社の営業太郎と申します。貴社の DX 推進について…
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px; margin-top: 12px; justify-content: flex-end;">
+        <button class="btn sm"><svg class="ic sm"><use href="#i-sparkle"/></svg>AI 一括編集</button>
+        <button class="btn sm">この件を除外</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Step 5 -->
+<div style="background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 24px;">
+  <div class="steps" style="margin-bottom: 18px;">
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>ターゲット</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>チャネル</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>AI 生成</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>レビュー</div>
+    <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+    <div class="step active"><span class="num">5</span>送信</div>
+  </div>
+  <div class="card-head" style="margin-bottom: 14px;">
+    <div class="icon-box blue"><svg class="ic"><use href="#i-send"/></svg></div>
+    <div class="ttl">送信確認 (multi-channel)</div>
+  </div>
+  <p style="font-size: 13px; color: var(--ink-2); margin: 0 0 14px;">以下の内訳で一括送信します。メールは SendGrid、フォームは Playwright 経由で並列実行。送信後の取り消しはできません。</p>
+  <div class="card-grid cols-2" style="margin-bottom: 16px;">
+    <div style="padding: 16px; background: var(--primary-soft); border-radius: 10px;">
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--primary-2); font-weight: 600;"><svg class="ic sm"><use href="#i-mail"/></svg>メール送信</div>
+      <div style="font-size: 22px; font-weight: 700; color: var(--primary-2); margin: 4px 0;">103 件</div>
+      <div style="font-size: 11.5px; color: var(--ink-3);">SendGrid 経由 / 平均 30 件/分</div>
+    </div>
+    <div style="padding: 16px; background: var(--accent-soft); border-radius: 10px;">
+      <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accent); font-weight: 600;"><svg class="ic sm"><use href="#i-formfile"/></svg>フォーム送信</div>
+      <div style="font-size: 22px; font-weight: 700; color: var(--accent); margin: 4px 0;">53 件</div>
+      <div style="font-size: 11.5px; color: var(--ink-3);">Playwright 経由 / 平均 5 件/分</div>
+    </div>
+  </div>
+  <div style="padding: 12px 14px; background: var(--amber-soft); border-radius: 8px; font-size: 12.5px; color: #92400e; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px;">
+    <svg class="ic sm" style="margin-top: 2px;"><use href="#i-alert"/></svg>
+    <div>送信元 <code>sales@valorize-ai.com</code> の Sender Authentication は確認済。送信開始後はキャンセル不可。</div>
+  </div>
+  <div style="display: flex; gap: 8px; justify-content: flex-end;">
+    <button class="btn">下書きへ戻る</button>
+    <button class="btn primary"><svg class="ic sm"><use href="#i-send"/></svg>156 件を送信開始</button>
+  </div>
 </div>
 
 
