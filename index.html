@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>AI Sales OS — 統合プラットフォーム画面設計</title>
+<style>
+  :root {
+    --bg: #f5f6f9;
+    --card: #ffffff;
+    --ink: #14171f;
+    --ink-2: #4a4f5c;
+    --ink-3: #8b909d;
+    --line: #e6e8ee;
+    --line-2: #d8dce4;
+    --primary: #4f46e5;
+    --primary-2: #4338ca;
+    --primary-soft: #eef0ff;
+    --accent: #7c3aed;
+    --accent-soft: #f3eeff;
+    --green: #059669;
+    --green-soft: #d1fae5;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px -8px rgba(15,23,42,.06);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Icon */
+  svg.ic { width: 18px; height: 18px; stroke-width: 1.75; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  svg.ic.sm { width: 14px; height: 14px; stroke-width: 2; }
+  svg.ic.lg { width: 24px; height: 24px; stroke-width: 1.75; }
+  svg.ic.xl { width: 26px; height: 26px; stroke-width: 1.75; }
+
+  /* ── Document ── */
+  .doc { max-width: 1440px; margin: 0 auto; padding: 56px 32px 96px; }
+  .doc-h1 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 6px; }
+  .doc-lead { font-size: 15px; color: var(--ink-2); margin: 0 0 6px; }
+  .doc-meta { font-size: 12px; color: var(--ink-3); margin: 0 0 36px; }
+  .doc-h2 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; margin: 64px 0 8px; }
+  .doc-h2-sub { font-size: 13px; color: var(--ink-3); margin: 0 0 20px; }
+  .doc-h3 { font-size: 15px; font-weight: 700; margin: 32px 0 14px; }
+  .doc p, .doc li { font-size: 13.5px; color: var(--ink-2); }
+
+  /* ── Screen mock ── */
+  .screen {
+    display: grid;
+    grid-template-columns: 268px 1fr;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    margin: 12px 0 48px;
+    min-height: 740px;
+  }
+
+  /* ── Sidebar ── */
+  .sb { background: #fcfcfd; border-right: 1px solid var(--line); padding: 22px 14px 14px; display: flex; flex-direction: column; }
+  .sb-brand { font-size: 17px; font-weight: 700; letter-spacing: -.01em; padding: 4px 8px 22px; color: var(--ink); }
+  .sb-group {
+    margin-top: 14px;
+    padding: 8px 10px 6px;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    user-select: none;
+  }
+  .sb-group .chev { color: var(--ink-3); }
+  .sb-group .badge { margin-left: auto; font-size: 11px; padding: 1px 8px; border-radius: 10px; background: var(--ink-2); color: #fff; font-weight: 600; }
+  .sb-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 1px 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    cursor: default;
+  }
+  .sb-item .lbl { flex: 1; }
+  .sb-item.active { background: var(--primary); color: #fff; font-weight: 500; }
+  .sb-item.active .arrow { color: #fff; opacity: .85; }
+  .sb-item.framed { border: 1.5px solid var(--ink); border-radius: 8px; padding: 7px 12px; font-weight: 600; color: var(--ink); margin: 3px 0; }
+  .sb-spacer { flex: 1; }
+  .sb-user { display: flex; align-items: center; gap: 10px; padding: 12px 8px; border-top: 1px solid var(--line); margin-top: 12px; }
+  .sb-user .avatar { width: 32px; height: 32px; border-radius: 50%; background: #e6e8ee; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+  .sb-user .who { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .sb-user .mail { font-size: 11px; color: var(--ink-3); }
+
+  /* ── Main ── */
+  .main { padding: 40px 44px; background: #fff; overflow: hidden; }
+  .page-head { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; margin-bottom: 32px; }
+  .page-head .left { display: flex; gap: 18px; align-items: flex-start; }
+  .page-head .icon-box {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--primary-soft); color: var(--primary-2);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .page-head h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 4px; line-height: 1.25; }
+  .page-head .pill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px;
+    background: var(--primary-soft); color: var(--primary-2);
+    border-radius: 999px;
+    font-size: 12px; font-weight: 500;
+    margin-top: 6px;
+  }
+  .page-head .desc { font-size: 13.5px; color: var(--ink-2); margin: 12px 0 0; max-width: 540px; }
+  .page-head .actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink-2);
+    font-size: 13px; font-weight: 500;
+    cursor: default;
+    font-family: inherit;
+  }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+  /* ── Cards ── */
+  .card-grid { display: grid; gap: 20px; }
+  .card-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card-grid.split-2-1 { grid-template-columns: 2fr 1fr; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .card-head .icon-box {
+    width: 32px; height: 32px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-box.blue { background: var(--primary-soft); color: var(--primary-2); }
+  .icon-box.purple { background: var(--accent-soft); color: var(--accent); }
+  .icon-box.green { background: var(--green-soft); color: var(--green); }
+  .icon-box.amber { background: var(--amber-soft); color: var(--amber); }
+  .icon-box.red { background: var(--red-soft); color: var(--red); }
+  .icon-box.gray { background: #eef0f4; color: var(--ink-2); }
+  .card-head .ttl { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .card-head .right { margin-left: auto; }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field .lbl { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+  .input {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px;
+  }
+  .input.full { width: 100%; }
+  .input.readonly { background: #fafbfc; }
+
+  .progress { background: #eef0f4; height: 8px; border-radius: 4px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--primary); transition: width .3s; }
+  .progress.green > div { background: var(--green); }
+  .progress.accent > div { background: var(--accent); }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px; font-weight: 500;
+  }
+  .tag.blue { background: var(--primary-soft); color: var(--primary-2); }
+  .tag.purple { background: var(--accent-soft); color: var(--accent); }
+  .tag.green { background: var(--green-soft); color: #065f46; }
+  .tag.amber { background: var(--amber-soft); color: #92400e; }
+  .tag.red { background: var(--red-soft); color: #991b1b; }
+  .tag.gray { background: #eef0f4; color: var(--ink-2); }
+
+  .stat-num { font-size: 30px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin: 4px 0 2px; line-height: 1.1; }
+  .stat-sub { font-size: 12px; color: var(--ink-3); }
+
+  .row-list { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .row-list .row { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .row-list .row:last-child { border-bottom: none; }
+  .row-list .row.head { background: #fafbfc; font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+  .row-list .col { flex: 1; }
+  .row-list .col.flex-2 { flex: 2; }
+  .row-list .col.tight { flex: 0 0 auto; }
+
+  /* Step indicator */
+  .steps { display: flex; gap: 8px; align-items: center; margin-bottom: 28px; flex-wrap: wrap; }
+  .step {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    background: #f5f6f9;
+    border-radius: 999px;
+    font-size: 12.5px; font-weight: 500;
+    color: var(--ink-2);
+  }
+  .step .num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff; color: var(--ink-3);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+  }
+  .step.done { background: var(--green-soft); color: #065f46; }
+  .step.done .num { background: var(--green); color: #fff; }
+  .step.active { background: var(--primary); color: #fff; }
+  .step.active .num { background: rgba(255,255,255,.25); color: #fff; }
+  .step-sep { color: var(--line-2); }
+
+  .chan-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--line-2);
+    border-radius: 10px;
+    background: #fff;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .chan-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary-2);
+    font-weight: 600;
+  }
+
+  .preview-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; font-size: 13.5px; }
+  .preview-box .subj-row { display: flex; gap: 12px; margin-bottom: 12px; }
+  .preview-box .subj-row .lbl { font-size: 12px; color: var(--ink-3); font-weight: 500; min-width: 32px; padding-top: 10px; }
+  .preview-box .input { flex: 1; }
+  .preview-box .body-text {
+    background: #fafbfc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    color: var(--ink-2);
+    line-height: 1.75;
+    min-height: 96px;
+  }
+
+  /* Flow diagram */
+  .flow-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .flow-step { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .flow-step .n {
+    display: inline-block;
+    padding: 2px 9px;
+    background: var(--primary-soft); color: var(--primary-2);
+    border-radius: 6px;
+    font-size: 11px; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .flow-step h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+  .flow-step p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+  .flow-arrow { text-align: center; color: var(--ink-3); padding: 4px 0; font-size: 14px; }
+
+  /* Compare table */
+  table.compare { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  table.compare th, table.compare td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.compare th { background: #fafbfc; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare td.before { color: var(--ink-3); }
+  table.compare strong { color: var(--ink); font-weight: 600; }
+
+  .note { background: #fffbeb; border-left: 3px solid var(--amber); padding: 12px 16px; border-radius: 4px; font-size: 13px; color: var(--ink-2); margin: 12px 0; }
+
+  @media (max-width: 1100px) {
+    .doc { padding: 32px 16px 64px; }
+    .screen { grid-template-columns: 220px 1fr; min-height: auto; }
+    .main { padding: 24px 20px; }
+    .page-head { grid-template-columns: 1fr; }
+    .card-grid.cols-2, .card-grid.cols-3, .card-grid.split-2-1 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Reusable SVG icons (sprite via symbols) ─── -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12l9-9 9 9"/><path d="M5 10v10a1 1 0 001 1h3v-6h6v6h3a1 1 0 001-1V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M16.5 9.4L7.5 4.21"/><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11l18-8v18l-18-8z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4 19a2 2 0 002 2h12a2 2 0 002-2L14 9V3"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-checksquare" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22 6 12 13 2 6"/></symbol>
+    <symbol id="i-formfile" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6"/><line x1="9" y1="10" x2="9" y2="10"/><line x1="9" y1="14" x2="9" y2="14"/><line x1="15" y1="6" x2="15" y2="6"/><line x1="15" y1="10" x2="15" y2="10"/><line x1="15" y1="14" x2="15" y2="14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9.74 9.74 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><line x1="2" y1="2" x2="9.586" y2="9.586"/><circle cx="11" cy="11" r="2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-trending-up" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+  </defs>
+</svg>
+
+<div class="doc">
+
+<h1 class="doc-h1">AI Sales OS — 統合プラットフォーム画面設計</h1>
+<p class="doc-lead">valorize-app (メール) + autoformpost (フォーム) の統合 — 画面設計案 v3</p>
+<p class="doc-meta">2026-05-14 / 提供ワイヤーのビジュアル言語を踏襲</p>
+
+<!-- ============================================================ -->
+<h2 class="doc-h2">画面 1 — ダッシュボード</h2>
+<p class="doc-h2-sub">ログイン直後のホーム。今月の活動量と次のアクションを集約</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">AI Sales OS</div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ホーム</div>
+    <div class="sb-item active"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ターゲット準備</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-search"/></svg><span class="lbl">企業検索</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-upload"/></svg><span class="lbl">リストインポート</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">商材管理</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">AI ナレッジ</span></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>AI アプローチ</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-megaphone"/></svg><span class="lbl">キャンペーン</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-flask"/></svg><span class="lbl">プレイグラウンド</span></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>営業対応<span class="badge">4</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-inbox"/></svg><span class="lbl">受信トレイ</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-chart"/></svg><span class="lbl">送信状況</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-checksquare"/></svg><span class="lbl">Todo</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div>
+        <div class="who">営業 太郎</div>
+        <div class="mail">sales@company.jp</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-grid"/></svg></div>
+        <div>
+          <h1>ダッシュボード</h1>
+          <p class="desc">今月のアクティビティ状況と、次にやるべきことを集約</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn"><svg class="ic sm"><use href="#i-upload"/></svg>新規リスト</button>
+        <button class="btn primary"><svg class="ic sm"><use href="#i-plus"/></svg>新しいキャンペーン</button>
+      </div>
+    </div>
+
+    <div class="card-grid cols-3" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box blue"><svg class="ic"><use href="#i-mail"/></svg></div>
+          <div class="ttl">今月のメール生成</div>
+        </div>
+        <div class="stat-num">234 <span style="font-size: 15px; color: var(--ink-3); font-weight: 500;">/ 1,000</span></div>
+        <div class="progress" style="margin: 10px 0 6px;"><div style="width: 23%;"></div></div>
+        <div class="stat-sub">あと 766 件 / 6 月 1 日 リセット</div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box purple"><svg class="ic"><use href="#i-formfile"/></svg></div>
+          <div class="ttl">今月のフォーム送信</div>
+        </div>
+        <div class="stat-num">87 <span style="font-size: 15px; color: var(--ink-3); font-weight: 500;">/ 500</span></div>
+        <div class="progress accent" style="margin: 10px 0 6px;"><div style="width: 17%;"></div></div>
+        <div class="stat-sub">あと 413 件 / 6 月 1 日 リセット</div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box green"><svg class="ic"><use href="#i-message"/></svg></div>
+          <div class="ttl">商談化 (今月)</div>
+        </div>
+        <div class="stat-num">12</div>
+        <div class="stat-sub" style="color: var(--green); font-weight: 500; display: inline-flex; align-items: center; gap: 4px;"><svg class="ic sm"><use href="#i-trending-up"/></svg>+3 vs 先月</div>
+      </div>
+    </div>
+
+    <div class="card-grid split-2-1">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box blue"><svg class="ic"><use href="#i-megaphone"/></svg></div>
+          <div class="ttl">最近のキャンペーン</div>
+          <div class="right"><button class="btn sm">すべて見る</button></div>
+        </div>
+        <div class="row-list">
+          <div class="row head">
+            <div class="col flex-2">名前</div>
+            <div class="col">チャネル</div>
+            <div class="col tight" style="width: 70px;">送信数</div>
+            <div class="col tight" style="width: 70px;">商談化</div>
+            <div class="col tight" style="width: 80px;">状態</div>
+          </div>
+          <div class="row">
+            <div class="col flex-2"><strong>2026Q2 IT 中小企業アプローチ</strong></div>
+            <div class="col"><span class="tag blue"><svg class="ic sm"><use href="#i-mail"/></svg>メール</span><span class="tag purple" style="margin-left: 4px;"><svg class="ic sm"><use href="#i-formfile"/></svg>フォーム</span></div>
+            <div class="col tight" style="width: 70px;">156</div>
+            <div class="col tight" style="width: 70px;">8</div>
+            <div class="col tight" style="width: 80px;"><span class="tag green">進行中</span></div>
+          </div>
+          <div class="row">
+            <div class="col flex-2"><strong>SaaS 関東圏 1次</strong></div>
+            <div class="col"><span class="tag blue"><svg class="ic sm"><use href="#i-mail"/></svg>メール</span></div>
+            <div class="col tight" style="width: 70px;">78</div>
+            <div class="col tight" style="width: 70px;">4</div>
+            <div class="col tight" style="width: 80px;"><span class="tag gray">完了</span></div>
+          </div>
+          <div class="row">
+            <div class="col flex-2"><strong>製造業 関西 試行</strong></div>
+            <div class="col"><span class="tag purple"><svg class="ic sm"><use href="#i-formfile"/></svg>フォーム</span></div>
+            <div class="col tight" style="width: 70px;">23</div>
+            <div class="col tight" style="width: 70px;">1</div>
+            <div class="col tight" style="width: 80px;"><span class="tag amber">下書き</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box amber"><svg class="ic"><use href="#i-zap"/></svg></div>
+          <div class="ttl">次にやること</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div style="padding: 12px 14px; background: var(--primary-soft); border-radius: 10px;">
+            <div style="font-size: 12.5px; font-weight: 600; color: var(--primary-2); margin-bottom: 4px; display: inline-flex; align-items: center; gap: 6px;"><svg class="ic sm"><use href="#i-mail"/></svg>未対応 4 件</div>
+            <div style="font-size: 12px; color: var(--ink-2);">返信があったメールに対応してください</div>
+          </div>
+          <div style="padding: 12px 14px; background: var(--amber-soft); border-radius: 10px;">
+            <div style="font-size: 12.5px; font-weight: 600; color: #92400e; margin-bottom: 4px; display: inline-flex; align-items: center; gap: 6px;"><svg class="ic sm"><use href="#i-alert"/></svg>Captcha 検出 5 件</div>
+            <div style="font-size: 12px; color: var(--ink-2);">手動入力が必要なフォーム送信</div>
+          </div>
+          <div style="padding: 12px 14px; background: #fafbfc; border-radius: 10px; border: 1px solid var(--line);">
+            <div style="font-size: 12.5px; font-weight: 600; margin-bottom: 4px; display: inline-flex; align-items: center; gap: 6px;"><svg class="ic sm"><use href="#i-save"/></svg>下書きキャンペーン 1 件</div>
+            <div style="font-size: 12px; color: var(--ink-2);">23 件生成済み・未送信</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ============================================================ -->
+<h2 class="doc-h2">画面 2 — プレイグラウンド</h2>
+<p class="doc-h2-sub">提供ワイヤーの「メール生成ワークスペース」を踏襲。1 社向けに AI 出力を試作・検証 + チャネル切替を追加</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">AI Sales OS</div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ホーム</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ターゲット準備</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-search"/></svg><span class="lbl">企業検索</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-upload"/></svg><span class="lbl">リストインポート</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">商材管理</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">AI ナレッジ</span></div>
+    <div class="sb-item framed"><svg class="ic"><use href="#i-zap"/></svg><span class="lbl">AI アプローチ</span><svg class="ic sm"><use href="#i-chevron-down"/></svg></div>
+    <div class="sb-item" style="padding-left: 28px;"><svg class="ic"><use href="#i-megaphone"/></svg><span class="lbl">キャンペーン</span></div>
+    <div class="sb-item active" style="padding-left: 28px;"><svg class="ic"><use href="#i-flask"/></svg><span class="lbl">プレイグラウンド</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-right"/></svg>営業対応<span class="badge">4</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div>
+        <div class="who">営業 太郎</div>
+        <div class="mail">sales@company.jp</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-flask"/></svg></div>
+        <div>
+          <h1>プレイグラウンド</h1>
+          <span class="pill-tag"><svg class="ic sm"><use href="#i-sparkle"/></svg>単発作成・検証用</span>
+          <p class="desc">1 社向けに AI の出力を試作・検証。メール / フォーム両方を 1 画面で扱う。納得したらキャンペーンに展開。</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn"><svg class="ic sm"><use href="#i-megaphone"/></svg>キャンペーンで使う</button>
+        <button class="btn"><svg class="ic sm"><use href="#i-save"/></svg>下書き保存</button>
+        <button class="btn primary"><svg class="ic sm"><use href="#i-send"/></svg>テスト送信</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-head">
+        <div class="icon-box blue"><svg class="ic"><use href="#i-target"/></svg></div>
+        <div class="ttl">チャネル</div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div class="chan-btn active"><svg class="ic"><use href="#i-mail"/></svg>メール</div>
+        <div class="chan-btn"><svg class="ic"><use href="#i-formfile"/></svg>問い合わせフォーム</div>
+        <div class="chan-btn"><svg class="ic"><use href="#i-shuffle"/></svg>両方 (mix)</div>
+      </div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box blue"><svg class="ic"><use href="#i-building"/></svg></div>
+          <div class="ttl">対象企業</div>
+        </div>
+        <div style="font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 6px;">株式会社デジタルイノベーション</div>
+        <div style="font-size: 13px; color: var(--ink-3); margin-bottom: 4px;">IT・ソフトウェア　|　50-100 名</div>
+        <div style="font-size: 13px; color: var(--ink-3); margin-bottom: 20px;">東京都渋谷区　|　設立 2018 年</div>
+        <div style="font-size: 12px; color: var(--ink-3); font-weight: 500; margin-bottom: 8px;">AI マッチングスコア</div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div class="progress green" style="flex: 1; height: 10px;"><div style="width: 88%;"></div></div>
+          <div style="font-size: 22px; font-weight: 700; color: var(--green); letter-spacing: -.02em;">88</div>
+        </div>
+        <div style="display: flex; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--ink-3);">
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><svg class="ic sm"><use href="#i-mail"/></svg>メアドあり</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;"><svg class="ic sm"><use href="#i-globe"/></svg>Web あり</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box purple"><svg class="ic"><use href="#i-settings"/></svg></div>
+          <div class="ttl">生成設定</div>
+          <div class="right"><button class="btn primary sm"><svg class="ic sm"><use href="#i-sparkle"/></svg>再生成</button></div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field"><div class="lbl">トーン</div><div class="input">ビジネス・丁寧 <svg class="ic sm"><use href="#i-chevron-down"/></svg></div></div>
+          <div class="field"><div class="lbl">長さ</div><div class="input">中程度 (400字程度) <svg class="ic sm"><use href="#i-chevron-down"/></svg></div></div>
+          <div class="field"><div class="lbl">成功事例の強調</div><div class="input">バランスよく <svg class="ic sm"><use href="#i-chevron-down"/></svg></div></div>
+          <div class="field"><div class="lbl">CTA</div><div class="input">商談設定 <svg class="ic sm"><use href="#i-chevron-down"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid cols-2" style="margin-top: 20px;">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box purple"><svg class="ic"><use href="#i-user"/></svg></div>
+          <div class="ttl">送信先</div>
+        </div>
+        <div style="font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 2px;">山田 太郎</div>
+        <div style="font-size: 13px; color: var(--ink-3); margin-bottom: 16px;">yamada@digital-innovation.jp</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="field"><div class="lbl">役職</div><div class="input">部長 <svg class="ic sm"><use href="#i-chevron-down"/></svg></div></div>
+          <div class="field"><div class="lbl">部署</div><div class="input">事業企画部 <svg class="ic sm"><use href="#i-chevron-down"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box blue"><svg class="ic"><use href="#i-mail"/></svg></div>
+          <div class="ttl">メールプレビュー</div>
+          <div class="right"><button class="btn sm"><svg class="ic sm"><use href="#i-edit"/></svg>編集モード</button> <button class="btn sm"><svg class="ic sm"><use href="#i-copy"/></svg>コピー</button></div>
+        </div>
+        <div class="preview-box">
+          <div class="subj-row">
+            <div class="lbl">件名</div>
+            <div class="input full readonly">御社のDX推進を支援する新しいソリューションのご紹介</div>
+          </div>
+          <div class="body-text">
+            山田様<br><br>
+            突然のご連絡失礼いたします。AI Sales 株式会社の営業太郎と申します。<br>
+            貴社の DX 推進について情報を拝見し、弊社のソリューションがお役に立てる可能性があると考え…
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ============================================================ -->
+<h2 class="doc-h2">画面 3 — キャンペーン詳細 (multi-channel)</h2>
+<p class="doc-h2-sub">本番のオーケストレーター。複数社 × 複数チャネルをひとつのキャンペーンで管理</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">AI Sales OS</div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ホーム</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ターゲット準備</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-search"/></svg><span class="lbl">企業検索</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-upload"/></svg><span class="lbl">リストインポート</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">商材管理</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">AI ナレッジ</span></div>
+    <div class="sb-item framed"><svg class="ic"><use href="#i-zap"/></svg><span class="lbl">AI アプローチ</span><svg class="ic sm"><use href="#i-chevron-down"/></svg></div>
+    <div class="sb-item active" style="padding-left: 28px;"><svg class="ic"><use href="#i-megaphone"/></svg><span class="lbl">キャンペーン</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-item" style="padding-left: 28px;"><svg class="ic"><use href="#i-flask"/></svg><span class="lbl">プレイグラウンド</span></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-right"/></svg>営業対応<span class="badge">4</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div>
+        <div class="who">営業 太郎</div>
+        <div class="mail">sales@company.jp</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div style="font-size: 12.5px; color: var(--ink-3); margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px;"><svg class="ic sm"><use href="#i-arrow-left"/></svg>キャンペーン一覧</div>
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-megaphone"/></svg></div>
+        <div>
+          <h1>2026Q2 IT 中小企業アプローチ</h1>
+          <span class="pill-tag" style="background: var(--green-soft); color: #065f46;">● AI 生成中</span>
+          <p class="desc">156 社 / メール優先 + 必要に応じてフォーム / 開始日: 2026-05-12</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn">下書き保存</button>
+        <button class="btn primary">レビューへ進む<svg class="ic sm"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>ターゲット</div>
+      <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+      <div class="step done"><span class="num"><svg class="ic sm"><use href="#i-check"/></svg></span>チャネル</div>
+      <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+      <div class="step active"><span class="num">3</span>AI 生成</div>
+      <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+      <div class="step"><span class="num">4</span>レビュー</div>
+      <div class="step-sep"><svg class="ic sm"><use href="#i-chevron-right"/></svg></div>
+      <div class="step"><span class="num">5</span>送信</div>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-head">
+        <div class="icon-box blue"><svg class="ic"><use href="#i-target"/></svg></div>
+        <div class="ttl">チャネル別カバレッジ (156 社)</div>
+        <div class="right"><button class="btn sm">設定を変更</button></div>
+      </div>
+      <div class="card-grid cols-3">
+        <div style="padding: 18px; background: var(--primary-soft); border-radius: 12px;">
+          <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--primary-2); font-weight: 600;"><svg class="ic sm"><use href="#i-mail"/></svg>メールのみ可</div>
+          <div class="stat-num" style="color: var(--primary-2);">42</div>
+          <div class="stat-sub">メアドあり / Web 不明</div>
+        </div>
+        <div style="padding: 18px; background: var(--accent-soft); border-radius: 12px;">
+          <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--accent); font-weight: 600;"><svg class="ic sm"><use href="#i-formfile"/></svg>フォームのみ可</div>
+          <div class="stat-num" style="color: var(--accent);">53</div>
+          <div class="stat-sub">Web あり / メアド不明</div>
+        </div>
+        <div style="padding: 18px; background: var(--green-soft); border-radius: 12px;">
+          <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #065f46; font-weight: 600;"><svg class="ic sm"><use href="#i-shuffle"/></svg>両方可</div>
+          <div class="stat-num" style="color: #065f46;">61</div>
+          <div class="stat-sub">→ メール優先 (デフォルト)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box blue"><svg class="ic"><use href="#i-mail"/></svg></div>
+          <div class="ttl">メール生成 進捗</div>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
+          <div style="font-size: 26px; font-weight: 700; letter-spacing: -.02em;">78</div>
+          <div style="color: var(--ink-3); font-size: 13px;">/ 103 件完了</div>
+        </div>
+        <div class="progress"><div style="width: 76%;"></div></div>
+        <div style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;">
+          <span class="tag green"><svg class="ic sm"><use href="#i-check"/></svg>76 成功</span>
+          <span class="tag red"><svg class="ic sm"><use href="#i-alert"/></svg>2 失敗</span>
+          <span class="tag gray">25 待機</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box purple"><svg class="ic"><use href="#i-formfile"/></svg></div>
+          <div class="ttl">フォーム送信 進捗</div>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
+          <div style="font-size: 26px; font-weight: 700; letter-spacing: -.02em;">41</div>
+          <div style="color: var(--ink-3); font-size: 13px;">/ 114 件分析完了</div>
+        </div>
+        <div class="progress accent"><div style="width: 36%;"></div></div>
+        <div style="display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap;">
+          <span class="tag green"><svg class="ic sm"><use href="#i-check"/></svg>36 分析済</span>
+          <span class="tag amber"><svg class="ic sm"><use href="#i-alert"/></svg>5 Captcha</span>
+          <span class="tag gray">73 待機</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ============================================================ -->
+<h2 class="doc-h2">画面 4 — 受信トレイ</h2>
+<p class="doc-h2-sub">送信先からの返信・反響をチャネル横断で一元化。Captcha 検出も同じ画面で</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">AI Sales OS</div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ホーム</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-right"/></svg>ターゲット準備</div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-right"/></svg>AI アプローチ</div>
+    <div class="sb-item framed"><svg class="ic"><use href="#i-inbox"/></svg><span class="lbl">営業対応</span><span class="badge">4</span></div>
+    <div class="sb-item active" style="padding-left: 28px;"><svg class="ic"><use href="#i-inbox"/></svg><span class="lbl">受信トレイ</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-item" style="padding-left: 28px;"><svg class="ic"><use href="#i-chart"/></svg><span class="lbl">送信状況</span></div>
+    <div class="sb-item" style="padding-left: 28px;"><svg class="ic"><use href="#i-checksquare"/></svg><span class="lbl">Todo</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div>
+        <div class="who">営業 太郎</div>
+        <div class="mail">sales@company.jp</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-inbox"/></svg></div>
+        <div>
+          <h1>受信トレイ</h1>
+          <p class="desc">送信先からの返信・反響を一元化。チャネル横断 (メール返信 / フォーム送信状況 / Captcha 失敗)</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn"><svg class="ic sm"><use href="#i-filter"/></svg>フィルタ</button>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px;">
+      <span class="tag blue">すべて (32)</span>
+      <span class="tag green">返信あり (3)</span>
+      <span class="tag amber">未着 (24)</span>
+      <span class="tag red">バウンス (5)</span>
+      <span class="tag gray">既読 (12)</span>
+    </div>
+
+    <div class="card" style="padding: 0;">
+      <div class="row-list" style="border: none; border-radius: 14px;">
+        <div class="row head">
+          <div class="col tight" style="width: 32px;"></div>
+          <div class="col flex-2">企業 / 担当者</div>
+          <div class="col">状態</div>
+          <div class="col flex-2">件名 / 内容</div>
+          <div class="col tight" style="width: 100px;">受信日時</div>
+        </div>
+        <div class="row" style="background: #fafbfc;">
+          <div class="col tight" style="width: 32px;"><span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--primary);"></span></div>
+          <div class="col flex-2"><strong>株式会社 A</strong><br><span style="color: var(--ink-3); font-size: 12px;">山田太郎 部長</span></div>
+          <div class="col"><span class="tag green"><svg class="ic sm"><use href="#i-mail"/></svg>返信</span></div>
+          <div class="col flex-2"><strong>Re: 御社の DX 推進…</strong><br><span style="color: var(--ink-3); font-size: 12px;">ぜひ詳しくお聞きしたく、来週お時間…</span></div>
+          <div class="col tight" style="width: 100px; color: var(--ink-3); font-size: 12px;">2 時間前</div>
+        </div>
+        <div class="row">
+          <div class="col tight" style="width: 32px;"></div>
+          <div class="col flex-2"><strong>株式会社 B</strong><br><span style="color: var(--ink-3); font-size: 12px;">佐藤花子 課長</span></div>
+          <div class="col"><span class="tag blue"><svg class="ic sm"><use href="#i-mail"/></svg>開封 ×2</span></div>
+          <div class="col flex-2"><strong>御社の新サービスのご紹介</strong><br><span style="color: var(--ink-3); font-size: 12px;">2 回開封 / 未返信</span></div>
+          <div class="col tight" style="width: 100px; color: var(--ink-3); font-size: 12px;">3 時間前</div>
+        </div>
+        <div class="row">
+          <div class="col tight" style="width: 32px;"></div>
+          <div class="col flex-2"><strong>株式会社 C</strong></div>
+          <div class="col"><span class="tag amber"><svg class="ic sm"><use href="#i-formfile"/></svg>送信完了</span></div>
+          <div class="col flex-2"><strong>問い合わせフォーム経由</strong><br><span style="color: var(--ink-3); font-size: 12px;">送信成功 / 返信待ち</span></div>
+          <div class="col tight" style="width: 100px; color: var(--ink-3); font-size: 12px;">5 時間前</div>
+        </div>
+        <div class="row">
+          <div class="col tight" style="width: 32px;"></div>
+          <div class="col flex-2"><strong>株式会社 D</strong></div>
+          <div class="col"><span class="tag red"><svg class="ic sm"><use href="#i-alert"/></svg>失敗</span></div>
+          <div class="col flex-2"><strong>Captcha 検出</strong><br><span style="color: var(--ink-3); font-size: 12px;">手動入力対応が必要</span></div>
+          <div class="col tight" style="width: 100px; color: var(--ink-3); font-size: 12px;">昨日</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ============================================================ -->
+<h2 class="doc-h2">画面 5 — AI ナレッジ (旧「自社情報学習」)</h2>
+<p class="doc-h2-sub">自社プロフィール / 商材 / 過去成功事例を AI に学習。メール生成 + フォーム入力値生成の両方で参照される</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">AI Sales OS</div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-down"/></svg>ホーム</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span></div>
+    <div class="sb-item framed"><svg class="ic"><use href="#i-target"/></svg><span class="lbl">ターゲット準備</span><svg class="ic sm"><use href="#i-chevron-down"/></svg></div>
+    <div class="sb-item" style="padding-left: 28px;"><svg class="ic"><use href="#i-search"/></svg><span class="lbl">企業検索</span></div>
+    <div class="sb-item" style="padding-left: 28px;"><svg class="ic"><use href="#i-upload"/></svg><span class="lbl">リストインポート</span></div>
+    <div class="sb-item" style="padding-left: 28px;"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">商材管理</span></div>
+    <div class="sb-item active" style="padding-left: 28px;"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">AI ナレッジ</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-right"/></svg>AI アプローチ</div>
+    <div class="sb-group"><svg class="ic sm"><use href="#i-chevron-right"/></svg>営業対応<span class="badge">4</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div>
+        <div class="who">営業 太郎</div>
+        <div class="mail">sales@company.jp</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-book"/></svg></div>
+        <div>
+          <h1>AI ナレッジ</h1>
+          <span class="pill-tag">ver 8 · 2026-05-12 更新</span>
+          <p class="desc">自社プロフィール・商材・成功事例を AI に学習。メール生成とフォーム入力値生成の両方で参照されます。</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn"><svg class="ic sm"><use href="#i-history"/></svg>バージョン履歴</button>
+        <button class="btn primary"><svg class="ic sm"><use href="#i-plus"/></svg>コンテンツ追加</button>
+      </div>
+    </div>
+
+    <div class="card-grid cols-2" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box blue"><svg class="ic"><use href="#i-book"/></svg></div>
+          <div class="ttl">ナレッジ サマリ</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div style="padding: 12px 14px; background: #fafbfc; border-radius: 10px; border: 1px solid var(--line);"><div style="font-size: 12px; color: var(--ink-3); margin-bottom: 2px;">事業</div><div style="font-size: 18px; font-weight: 600;">3 件</div></div>
+          <div style="padding: 12px 14px; background: #fafbfc; border-radius: 10px; border: 1px solid var(--line);"><div style="font-size: 12px; color: var(--ink-3); margin-bottom: 2px;">サービス</div><div style="font-size: 18px; font-weight: 600;">7 件</div></div>
+          <div style="padding: 12px 14px; background: #fafbfc; border-radius: 10px; border: 1px solid var(--line);"><div style="font-size: 12px; color: var(--ink-3); margin-bottom: 2px;">製品</div><div style="font-size: 18px; font-weight: 600;">12 件</div></div>
+          <div style="padding: 12px 14px; background: #fafbfc; border-radius: 10px; border: 1px solid var(--line);"><div style="font-size: 12px; color: var(--ink-3); margin-bottom: 2px;">アドオン</div><div style="font-size: 18px; font-weight: 600;">4 件</div></div>
+          <div style="padding: 12px 14px; background: #fafbfc; border-radius: 10px; border: 1px solid var(--line); grid-column: span 2;"><div style="font-size: 12px; color: var(--ink-3); margin-bottom: 2px;">グループ会社</div><div style="font-size: 18px; font-weight: 600;">2 件</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box purple"><svg class="ic"><use href="#i-user"/></svg></div>
+          <div class="ttl">オペレータープロファイル</div>
+          <div class="right"><button class="btn sm"><svg class="ic sm"><use href="#i-edit"/></svg>編集</button></div>
+        </div>
+        <div style="font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 12px;">営業 太郎</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; font-size: 13px; color: var(--ink-2);">
+          <div><span style="color: var(--ink-3);">部署</span>　営業部</div>
+          <div><span style="color: var(--ink-3);">役職</span>　マネージャー</div>
+          <div><span style="color: var(--ink-3);">電話</span>　03-XXXX-XXXX</div>
+          <div><span style="color: var(--ink-3);">メール</span>　sales@company.jp</div>
+        </div>
+        <div style="margin-top: 14px; padding: 12px 14px; background: var(--primary-soft); border-radius: 10px; font-size: 12.5px; color: var(--primary-2); display: inline-flex; align-items: center; gap: 8px;">
+          <svg class="ic sm"><use href="#i-formfile"/></svg><div>このプロファイルは <strong>問い合わせフォーム自動入力</strong> でも使われます</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box green"><svg class="ic"><use href="#i-upload"/></svg></div>
+        <div class="ttl">追加コンテンツ取り込み</div>
+      </div>
+      <div class="card-grid cols-3">
+        <button class="btn" style="height: 88px; flex-direction: column; gap: 10px;"><svg class="ic lg"><use href="#i-file-text"/></svg>PDF アップロード</button>
+        <button class="btn" style="height: 88px; flex-direction: column; gap: 10px;"><svg class="ic lg"><use href="#i-globe"/></svg>URL クロール</button>
+        <button class="btn" style="height: 88px; flex-direction: column; gap: 10px;"><svg class="ic lg"><use href="#i-pen"/></svg>手動入力</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ============================================================ -->
+<h2 class="doc-h2">補足: 設計上の論点 / 命名変更 / フロー / 統合戦略</h2>
+
+<h3 class="doc-h3">A. ナビ命名 Before / After</h3>
+<table class="compare">
+  <thead><tr><th>区分</th><th>提供ワイヤー (Before)</th><th>提案 (After)</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>ターゲット準備</td>
+      <td class="before">企業検索 / リストインポート / 商材管理 / <strong>自社情報学習</strong></td>
+      <td>企業検索 / リストインポート / 商材管理 / <strong>AI ナレッジ</strong></td>
+      <td>「学習」は AI 視点、「ナレッジ」はユーザー視点で直感的</td>
+    </tr>
+    <tr>
+      <td>AI アプローチ</td>
+      <td class="before">キャンペーン / <strong>メール生成</strong> / <strong>フォーム送信</strong></td>
+      <td>キャンペーン / <strong>プレイグラウンド</strong></td>
+      <td>チャネル別ナビを廃止。チャネルはプレイグラウンド or キャンペーン詳細の中で選ぶ</td>
+    </tr>
+    <tr>
+      <td>営業対応 (4)</td>
+      <td class="before">(中身未提示)</td>
+      <td>受信トレイ / 送信状況 / Todo</td>
+      <td>反響処理の動線を明示</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 class="doc-h3">B. キャンペーン本番フロー</h3>
+<div class="flow-grid">
+  <div class="flow-step"><span class="n">STEP 1</span><h4>ターゲット選定</h4><p>リスト選択 / 絞り込み / 件数確定</p></div>
+  <div class="flow-step"><span class="n">STEP 2</span><h4>チャネル選択 + 配分</h4><p>メールのみ N 件 / フォームのみ M 件 / 両方 K 件 → 優先順位</p></div>
+</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-grid">
+  <div class="flow-step"><span class="n">STEP 3</span><h4>AI 生成</h4><p>メール文面 / フォーム入力値を並列生成</p></div>
+  <div class="flow-step"><span class="n">STEP 4</span><h4>レビュー</h4><p>1 行 / 1 リード。チャネルタグ。編集・除外・再生成。フォームはスクショ確認</p></div>
+</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-step" style="max-width: 50%;"><span class="n">STEP 5</span><h4>一括送信</h4><p>SendGrid + Playwright が並列実行。上限チェックと進捗ログ。</p></div>
+
+<h3 class="doc-h3">C. アーキテクチャ統合戦略</h3>
+<div class="note">
+<strong>A. 緩い連携</strong> — 両アプリ独立、UI 層だけ統合 (BFF / iframe)。短期で動かしやすいが UX に継ぎ目<br>
+<strong>B. データ統合</strong> — リード / キャンペーンを共通 DB に。メール / フォームは実行エンジンのみ独立。中長期 UX 良好だが移行コスト大<br>
+<strong>C. フルマージ</strong> — autoformpost のロジックを valorize-app に取り込み Postgres 廃止。Playwright 運用が valorize-app 側に増える<br><br>
+<strong>推奨</strong>: Phase 1 は A (緩連携) → Phase 2 で B (データ統合) へ移行
+</div>
+
+<h3 class="doc-h3">D. 未決事項</h3>
+<table class="compare">
+  <thead><tr><th>論点</th><th>選択肢</th><th>影響度</th></tr></thead>
+  <tbody>
+    <tr><td>「プレイグラウンド」名称</td><td>プレイグラウンド / ワークスペース / 工房 / ラボ</td><td>低</td></tr>
+    <tr><td>営業対応の細分化粒度</td><td>3 つに分割 (受信/送信/Todo) vs 1 つにタブ統合</td><td>中</td></tr>
+    <tr><td>両方可リードの優先チャネル</td><td>メール優先 / フォーム優先 / ユーザー指定</td><td>中</td></tr>
+    <tr><td>autoformpost 統合戦略</td><td>A 緩連携 / B データ統合 / C フルマージ</td><td>大</td></tr>
+    <tr><td>Phase 1 のスコープ</td><td>ナビ刷新のみ / + multi-channel キャンペーン / + 受信トレイ統合</td><td>大</td></tr>
+  </tbody>
+</table>
+
+</div>
+</body>
+</html>
