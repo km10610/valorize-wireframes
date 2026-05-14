@@ -283,6 +283,114 @@
 
   .note { background: #fffbeb; border-left: 3px solid var(--amber); padding: 12px 16px; border-radius: 4px; font-size: 13px; color: var(--ink-2); margin: 12px 0; }
 
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px; border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+    margin-left: 10px; vertical-align: middle;
+  }
+  .status-badge.current { background: #eef0f4; color: var(--ink-2); }
+  .status-badge.extended { background: var(--primary-soft); color: var(--primary-2); }
+  .status-badge.new { background: var(--accent-soft); color: var(--accent); }
+  .status-badge.roadmap { background: var(--amber-soft); color: #92400e; }
+
+  .section-header { border-top: 2px solid var(--line-2); margin-top: 72px; padding-top: 36px; }
+  .section-tag {
+    display: inline-block;
+    padding: 4px 14px; border-radius: 4px;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section-tag.as-is { background: var(--ink); color: #fff; }
+  .section-tag.to-be { background: var(--primary); color: #fff; }
+  .section-intro { font-size: 14px; color: var(--ink-2); margin: 4px 0 24px; max-width: 760px; }
+
+  .dialog-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .dialog-mock {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 12px; padding: 22px;
+    box-shadow: var(--shadow-card);
+  }
+  .dialog-mock .stage-label {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--ink-2); color: #fff;
+    border-radius: 4px;
+    font-size: 10.5px; font-weight: 600;
+    letter-spacing: .04em;
+    margin-bottom: 14px;
+  }
+  .dialog-mock h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+  .dialog-mock .alert {
+    padding: 12px 14px; border-radius: 10px;
+    font-size: 12.5px;
+    display: flex; gap: 10px; align-items: flex-start;
+    margin: 12px 0;
+  }
+  .dialog-mock .alert.warn { background: var(--amber-soft); color: #92400e; }
+  .dialog-mock .alert.err { background: var(--red-soft); color: #991b1b; }
+  .dialog-mock .alert.ok { background: var(--green-soft); color: #065f46; }
+  .dialog-mock .stat-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; border-bottom: 1px dashed var(--line); }
+  .dialog-mock .stat-line:last-child { border-bottom: none; }
+  .dialog-mock .stat-line .v { font-weight: 600; }
+  .dialog-mock .spinner-line {
+    display: flex; align-items: center; gap: 12px;
+    padding: 30px 0;
+    color: var(--ink-2);
+    font-size: 13.5px;
+  }
+  .dialog-mock .spinner {
+    width: 24px; height: 24px;
+    border: 2.5px solid var(--line-2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+  }
+
+  .wizard-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  .wizard-step {
+    flex: 1;
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    background: #fafbfc;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .wizard-step.active { background: var(--primary-soft); border-color: var(--primary); }
+  .wizard-step.done { background: var(--green-soft); border-color: var(--green); }
+  .wizard-step .num {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; color: var(--ink-3);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .wizard-step.active .num { background: var(--primary); color: #fff; }
+  .wizard-step.done .num { background: var(--green); color: #fff; }
+  .wizard-step .name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .wizard-step .desc { font-size: 11.5px; color: var(--ink-3); }
+
+  .split-view { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+  .email-list { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .email-list-head {
+    padding: 12px 14px; border-bottom: 1px solid var(--line);
+    display: flex; gap: 8px; align-items: center;
+    background: #fafbfc;
+  }
+  .email-row {
+    padding: 12px 14px; border-bottom: 1px solid var(--line);
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px;
+  }
+  .email-row:last-child { border-bottom: none; }
+  .email-row.selected { background: var(--primary-soft); border-left: 3px solid var(--primary); padding-left: 11px; }
+  .email-row .cb { width: 14px; height: 14px; border: 1.5px solid var(--line-2); border-radius: 3px; flex-shrink: 0; margin-top: 2px; }
+  .email-row.selected .cb { background: var(--primary); border-color: var(--primary); }
+  .email-row .body { flex: 1; min-width: 0; }
+  .email-row .body .co { font-weight: 600; color: var(--ink); margin-bottom: 2px; font-size: 13px; }
+  .email-row .body .subj { font-size: 11.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+  .email-row .body .tags { display: flex; gap: 4px; flex-wrap: wrap; }
+
   @media (max-width: 1100px) {
     .doc { padding: 32px 16px 64px; }
     .screen { grid-template-columns: 220px 1fr; min-height: auto; }
@@ -341,12 +449,389 @@
 <div class="doc">
 
 <h1 class="doc-h1">AI Sales OS — 統合プラットフォーム画面設計</h1>
-<p class="doc-lead">valorize-app (メール) + autoformpost (フォーム) の統合 — 画面設計案 v3</p>
-<p class="doc-meta">2026-05-14 / 提供ワイヤーのビジュアル言語を踏襲</p>
+<p class="doc-lead">valorize-app (メール) + autoformpost (フォーム) の統合 — 画面設計案 v4</p>
+<p class="doc-meta">2026-05-14 / Part 1 は現状の valorize-app 実装ベース、Part 2 は統合後の構想</p>
+
+<div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0 4px;">
+  <span class="status-badge current">現状あり</span><span style="font-size: 12.5px; color: var(--ink-3); margin-right: 16px;">既に valorize-app に実装されている UI</span>
+  <span class="status-badge extended">拡張</span><span style="font-size: 12.5px; color: var(--ink-3); margin-right: 16px;">既存 UI を統合のために改修</span>
+  <span class="status-badge new">新規</span><span style="font-size: 12.5px; color: var(--ink-3); margin-right: 16px;">統合で新たに作る</span>
+  <span class="status-badge roadmap">ロードマップ</span><span style="font-size: 12.5px; color: var(--ink-3);">Phase 2 以降</span>
+</div>
 
 <!-- ============================================================ -->
-<h2 class="doc-h2">画面 1 — ダッシュボード</h2>
-<p class="doc-h2-sub">ログイン直後のホーム。今月の活動量と次のアクションを集約</p>
+<div class="section-header">
+  <span class="section-tag as-is">Part 1 — AS-IS</span>
+  <h2 class="doc-h2" style="margin-top: 4px;">現状の valorize-app のメール生成・送信フロー</h2>
+  <p class="section-intro">既存の実装に忠実なワイヤー。サイドバーは現状の 4 項目構成 (ダッシュボード / キャンペーン / 顧客データ / AIエージェント設定)。Part 2 で統合のために何を変えるかの "起点" として読んでください。</p>
+</div>
+
+<h2 class="doc-h2" style="margin-top: 24px;">画面 A — キャンペーン Draft Mode (2-step wizard)<span class="status-badge current">現状あり</span></h2>
+<p class="doc-h2-sub">キャンペーン作成時。status=draft の間はこの 2-step wizard。`/campaign/[campaignId]` の `DraftModeView`</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">valorize-app</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span></div>
+    <div class="sb-item active"><svg class="ic"><use href="#i-megaphone"/></svg><span class="lbl">キャンペーン</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">顧客データ</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">AIエージェント設定</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div><div class="who">営業 太郎</div><div class="mail">sales@company.jp</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div style="font-size: 12.5px; color: var(--ink-3); margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px;"><svg class="ic sm"><use href="#i-arrow-left"/></svg>キャンペーン一覧</div>
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-megaphone"/></svg></div>
+        <div>
+          <h1>2026Q2 IT 中小企業アプローチ</h1>
+          <span class="pill-tag" style="background: #eef0f4; color: var(--ink-2);">Draft</span>
+          <p class="desc">CSV から対象を選び、訴求と送信者情報を設定 → AI でメール生成へ進む</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn">下書き保存</button>
+      </div>
+    </div>
+
+    <div class="wizard-bar">
+      <div class="wizard-step active">
+        <span class="num">1</span>
+        <div><div class="name">ConfirmStep — CSV 行選択</div><div class="desc">対象企業を選ぶ・件名や説明文を編集</div></div>
+      </div>
+      <div class="wizard-step">
+        <span class="num">2</span>
+        <div><div class="name">GenerateStep — AI 生成設定</div><div class="desc">訴求文 / 送信者情報 → メール生成実行</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="icon-box blue"><svg class="ic"><use href="#i-package"/></svg></div>
+        <div class="ttl">対象企業 (156 社)</div>
+        <div class="right">
+          <button class="btn sm"><svg class="ic sm"><use href="#i-filter"/></svg>絞り込み</button>
+          <button class="btn sm">全選択</button>
+        </div>
+      </div>
+      <div class="row-list">
+        <div class="row head">
+          <div class="col tight" style="width: 28px;"></div>
+          <div class="col flex-2">企業名</div>
+          <div class="col">業種</div>
+          <div class="col">担当者</div>
+          <div class="col flex-2">メールアドレス</div>
+        </div>
+        <div class="row" style="background: var(--primary-soft);">
+          <div class="col tight" style="width: 28px;"><span style="display: inline-block; width: 14px; height: 14px; background: var(--primary); border-radius: 3px;"></span></div>
+          <div class="col flex-2"><strong>株式会社 デジタルイノベーション</strong></div>
+          <div class="col" style="color: var(--ink-3); font-size: 12px;">IT・ソフトウェア</div>
+          <div class="col" style="font-size: 12px;">山田 太郎</div>
+          <div class="col flex-2" style="font-size: 12px; color: var(--ink-3);">yamada@digital-innovation.jp</div>
+        </div>
+        <div class="row" style="background: var(--primary-soft);">
+          <div class="col tight" style="width: 28px;"><span style="display: inline-block; width: 14px; height: 14px; background: var(--primary); border-radius: 3px;"></span></div>
+          <div class="col flex-2"><strong>株式会社 テックソリューションズ</strong></div>
+          <div class="col" style="color: var(--ink-3); font-size: 12px;">IT・ソフトウェア</div>
+          <div class="col" style="font-size: 12px;">佐藤 花子</div>
+          <div class="col flex-2" style="font-size: 12px; color: var(--ink-3);">sato@tech-solutions.co.jp</div>
+        </div>
+        <div class="row">
+          <div class="col tight" style="width: 28px;"><span class="cb" style="display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--line-2); border-radius: 3px;"></span></div>
+          <div class="col flex-2">株式会社 イノベーションラボ</div>
+          <div class="col" style="color: var(--ink-3); font-size: 12px;">IT・ソフトウェア</div>
+          <div class="col" style="font-size: 12px;">鈴木 一郎</div>
+          <div class="col flex-2" style="font-size: 12px; color: var(--ink-3);">suzuki@innovation-lab.jp</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 12.5px; color: var(--ink-3);">156 社中 2 社を選択</span>
+      <button class="btn primary">次へ: AI 生成設定<svg class="ic sm"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </main>
+</div>
+
+
+<h2 class="doc-h2">画面 B — キャンペーン Ready Mode (EmailList + EmailDetail)<span class="status-badge current">現状あり</span></h2>
+<p class="doc-h2-sub">生成完了後 (status=ready)。同一 URL で `NonDraftModeView` に切替。左に件名一覧、右に編集ペイン。AI 一括編集パネルあり</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">valorize-app</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span></div>
+    <div class="sb-item active"><svg class="ic"><use href="#i-megaphone"/></svg><span class="lbl">キャンペーン</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">顧客データ</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">AIエージェント設定</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div><div class="who">営業 太郎</div><div class="mail">sales@company.jp</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div style="font-size: 12.5px; color: var(--ink-3); margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px;"><svg class="ic sm"><use href="#i-arrow-left"/></svg>キャンペーン一覧</div>
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-mail"/></svg></div>
+        <div>
+          <h1>2026Q2 IT 中小企業アプローチ</h1>
+          <span class="pill-tag" style="background: var(--green-soft); color: #065f46;">Ready · 156 件生成済</span>
+          <p class="desc">生成された下書きをレビュー・編集して送信</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn"><svg class="ic sm"><use href="#i-sparkle"/></svg>AI 一括編集</button>
+        <button class="btn primary"><svg class="ic sm"><use href="#i-send"/></svg>送信する (2件)</button>
+      </div>
+    </div>
+
+    <div class="split-view">
+      <div class="email-list">
+        <div class="email-list-head">
+          <div class="input" style="flex: 1; padding: 6px 10px;"><svg class="ic sm"><use href="#i-search"/></svg><span style="font-size: 12px; color: var(--ink-3);">検索 / フィルタ</span></div>
+        </div>
+        <div class="email-row selected">
+          <span class="cb"></span>
+          <div class="body">
+            <div class="co">株式会社 デジタルイノベーション</div>
+            <div class="subj">御社のDX推進を支援する新しい…</div>
+            <div class="tags"><span class="tag blue">generated</span></div>
+          </div>
+        </div>
+        <div class="email-row">
+          <span class="cb" style="background: var(--primary); border-color: var(--primary);"></span>
+          <div class="body">
+            <div class="co">株式会社 テックソリューションズ</div>
+            <div class="subj">新しい SaaS ソリューションの…</div>
+            <div class="tags"><span class="tag blue">generated</span></div>
+          </div>
+        </div>
+        <div class="email-row">
+          <span class="cb"></span>
+          <div class="body">
+            <div class="co">株式会社 イノベーションラボ</div>
+            <div class="subj">業務効率化のご提案</div>
+            <div class="tags"><span class="tag red">failed</span></div>
+          </div>
+        </div>
+        <div class="email-row">
+          <span class="cb"></span>
+          <div class="body">
+            <div class="co">合同会社 スマートワークス</div>
+            <div class="subj">DX 推進のパートナーとして</div>
+            <div class="tags"><span class="tag blue">generated</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 0;">
+        <div style="padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px;">
+          <div class="icon-box blue"><svg class="ic"><use href="#i-edit"/></svg></div>
+          <div style="flex: 1;">
+            <div style="font-size: 14px; font-weight: 600;">株式会社 デジタルイノベーション</div>
+            <div style="font-size: 12px; color: var(--ink-3);">yamada@digital-innovation.jp / 山田 太郎</div>
+          </div>
+          <button class="btn sm"><svg class="ic sm"><use href="#i-copy"/></svg>コピー</button>
+        </div>
+        <div style="padding: 18px 22px;">
+          <div class="field" style="margin-bottom: 14px;">
+            <div class="lbl">件名</div>
+            <div class="input full">御社のDX推進を支援する新しいソリューションのご紹介</div>
+          </div>
+          <div class="field">
+            <div class="lbl">本文</div>
+            <div class="body-text" style="background: #fafbfc; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; color: var(--ink-2); line-height: 1.75; min-height: 200px; font-size: 13px;">
+              山田様<br><br>
+              突然のご連絡失礼いたします。AI Sales 株式会社の営業太郎と申します。<br><br>
+              貴社の DX 推進について情報を拝見し、弊社のソリューションがお役に立てる可能性があると考えご連絡差し上げました。<br><br>
+              弊社では中小企業向けの DX 支援ツール「ValorAI」を提供しており、業務効率化と売上向上の両面でご支援が可能です。<br><br>
+              よろしければ 15 分ほどお時間いただき…
+            </div>
+          </div>
+          <div style="margin-top: 14px; padding: 10px 14px; background: var(--primary-soft); border-radius: 8px; font-size: 12.5px; color: var(--primary-2); display: inline-flex; align-items: center; gap: 8px;">
+            <svg class="ic sm"><use href="#i-sparkle"/></svg>AI 一括編集パネルで全件の文体・トーンを一括変更できます
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<h2 class="doc-h2">画面 C — 送信確認ダイアログ (4-stage modal)<span class="status-badge current">現状あり</span></h2>
+<p class="doc-h2-sub">`SendEmailConfirmDialog` — 確認 → 送信中 → 結果 / SendGrid 認証エラー の 4 ステージ遷移</p>
+
+<div class="dialog-stack" style="margin-top: 12px;">
+  <div class="dialog-mock">
+    <span class="stage-label">① Confirm</span>
+    <h3>2 件のメールを送信しますか？</h3>
+    <div class="stat-line"><span>送信可能</span><span class="v" style="color: var(--green);">2 件</span></div>
+    <div class="stat-line"><span>送信不可</span><span class="v" style="color: var(--ink-3);">0 件</span></div>
+    <div class="alert warn">
+      <svg class="ic sm" style="margin-top: 2px;"><use href="#i-alert"/></svg>
+      <div>送信後の取り消しはできません。件名 / 本文を最終確認してから送信してください。</div>
+    </div>
+    <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px;">
+      <button class="btn">キャンセル</button>
+      <button class="btn primary"><svg class="ic sm"><use href="#i-send"/></svg>送信</button>
+    </div>
+  </div>
+
+  <div class="dialog-mock">
+    <span class="stage-label">② Sending</span>
+    <h3>送信中...</h3>
+    <div class="spinner-line">
+      <div class="spinner"></div>
+      <div>SendGrid 経由で送信処理中です。<br>処理が完了するまでこの画面を閉じないでください。</div>
+    </div>
+    <div class="progress"><div style="width: 60%;"></div></div>
+    <div style="font-size: 12px; color: var(--ink-3); margin-top: 8px; text-align: right;">1 / 2 件完了</div>
+  </div>
+
+  <div class="dialog-mock">
+    <span class="stage-label">③ Result</span>
+    <h3>送信完了</h3>
+    <div class="alert ok">
+      <svg class="ic sm" style="margin-top: 2px;"><use href="#i-check"/></svg>
+      <div><strong>2 件の送信に成功しました</strong></div>
+    </div>
+    <div class="stat-line"><span>成功</span><span class="v" style="color: var(--green);">2 件</span></div>
+    <div class="stat-line"><span>失敗</span><span class="v" style="color: var(--ink-3);">0 件</span></div>
+    <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px;">
+      <button class="btn primary">閉じる</button>
+    </div>
+  </div>
+
+  <div class="dialog-mock" style="border-color: var(--red);">
+    <span class="stage-label" style="background: var(--red);">④ SenderAuthError</span>
+    <h3>送信元アドレスが認証されていません</h3>
+    <div class="alert err">
+      <svg class="ic sm" style="margin-top: 2px;"><use href="#i-alert"/></svg>
+      <div>
+        <strong>knorq.com</strong> ドメインの Sender Authentication が未完了です。<br>
+        SendGrid で DNS 設定を完了してから再送信してください。
+      </div>
+    </div>
+    <div style="margin: 12px 0; padding: 10px 14px; background: #fafbfc; border-radius: 8px; font-size: 12px; color: var(--ink-2);">
+      未認証アドレス: <code>sales@knorq.com</code>
+    </div>
+    <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px;">
+      <button class="btn">キャンセル</button>
+      <button class="btn primary"><svg class="ic sm"><use href="#i-arrow-right"/></svg>DNS 設定ガイドへ</button>
+    </div>
+  </div>
+</div>
+
+
+<h2 class="doc-h2">画面 D — Summary タブ (送信後トラッキング)<span class="status-badge current">現状あり</span></h2>
+<p class="doc-h2-sub">送信後の追跡。SendGrid webhook 経由で `tracking.open` / `tracking.clicks[]` / `tracking.timerex` を記録。返信検知は未実装</p>
+
+<div class="screen">
+  <aside class="sb">
+    <div class="sb-brand">valorize-app</div>
+    <div class="sb-item"><svg class="ic"><use href="#i-grid"/></svg><span class="lbl">ダッシュボード</span></div>
+    <div class="sb-item active"><svg class="ic"><use href="#i-megaphone"/></svg><span class="lbl">キャンペーン</span><svg class="ic arrow"><use href="#i-chevron-right"/></svg></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-package"/></svg><span class="lbl">顧客データ</span></div>
+    <div class="sb-item"><svg class="ic"><use href="#i-book"/></svg><span class="lbl">AIエージェント設定</span></div>
+    <div class="sb-spacer"></div>
+    <div class="sb-user">
+      <div class="avatar">営</div>
+      <div><div class="who">営業 太郎</div><div class="mail">sales@company.jp</div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div style="font-size: 12.5px; color: var(--ink-3); margin-bottom: 8px; display: inline-flex; align-items: center; gap: 6px;"><svg class="ic sm"><use href="#i-arrow-left"/></svg>キャンペーン一覧</div>
+    <div class="page-head">
+      <div class="left">
+        <div class="icon-box"><svg class="ic xl"><use href="#i-chart"/></svg></div>
+        <div>
+          <h1>2026Q2 IT 中小企業アプローチ</h1>
+          <span class="pill-tag" style="background: var(--green-soft); color: #065f46;">Active · 送信済 156 件</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 4px;">
+        <button class="btn sm">Emails</button>
+        <button class="btn sm primary">Summary</button>
+      </div>
+    </div>
+
+    <div class="card-grid cols-3" style="margin-bottom: 20px;">
+      <div class="card">
+        <div class="card-head"><div class="icon-box blue"><svg class="ic"><use href="#i-send"/></svg></div><div class="ttl">送信済</div></div>
+        <div class="stat-num">156</div>
+        <div class="stat-sub">/ 156 (100%)</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="icon-box green"><svg class="ic"><use href="#i-mail"/></svg></div><div class="ttl">開封</div></div>
+        <div class="stat-num">78 <span style="font-size: 14px; color: var(--ink-3); font-weight: 500;">(50%)</span></div>
+        <div class="stat-sub">うちユニーク 64</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="icon-box purple"><svg class="ic"><use href="#i-checksquare"/></svg></div><div class="ttl">クリック</div></div>
+        <div class="stat-num">23 <span style="font-size: 14px; color: var(--ink-3); font-weight: 500;">(15%)</span></div>
+        <div class="stat-sub">予約獲得 8 件</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding: 0;">
+      <div class="row-list" style="border: none; border-radius: 14px;">
+        <div class="row head">
+          <div class="col flex-2">企業 / 担当者</div>
+          <div class="col">状態</div>
+          <div class="col tight" style="width: 110px;">開封</div>
+          <div class="col tight" style="width: 90px;">クリック</div>
+          <div class="col tight" style="width: 90px;">予約</div>
+          <div class="col tight" style="width: 110px;">送信日時</div>
+        </div>
+        <div class="row">
+          <div class="col flex-2"><strong>株式会社 デジタルイノベーション</strong><br><span style="color: var(--ink-3); font-size: 12px;">山田 太郎</span></div>
+          <div class="col"><span class="tag green">sent</span></div>
+          <div class="col tight" style="width: 110px; font-size: 12px;">2 時間前</div>
+          <div class="col tight" style="width: 90px; font-size: 12px;">3 回</div>
+          <div class="col tight" style="width: 90px;"><span class="tag green"><svg class="ic sm"><use href="#i-check"/></svg></span></div>
+          <div class="col tight" style="width: 110px; font-size: 12px; color: var(--ink-3);">2026-05-14 09:30</div>
+        </div>
+        <div class="row">
+          <div class="col flex-2"><strong>株式会社 テックソリューションズ</strong><br><span style="color: var(--ink-3); font-size: 12px;">佐藤 花子</span></div>
+          <div class="col"><span class="tag green">sent</span></div>
+          <div class="col tight" style="width: 110px; font-size: 12px;">3 時間前</div>
+          <div class="col tight" style="width: 90px; font-size: 12px;">1 回</div>
+          <div class="col tight" style="width: 90px;"><span class="tag gray">—</span></div>
+          <div class="col tight" style="width: 110px; font-size: 12px; color: var(--ink-3);">2026-05-14 09:30</div>
+        </div>
+        <div class="row">
+          <div class="col flex-2"><strong>株式会社 イノベーションラボ</strong></div>
+          <div class="col"><span class="tag red">bounced</span></div>
+          <div class="col tight" style="width: 110px; font-size: 12px;">—</div>
+          <div class="col tight" style="width: 90px; font-size: 12px;">—</div>
+          <div class="col tight" style="width: 90px;"><span class="tag gray">—</span></div>
+          <div class="col tight" style="width: 110px; font-size: 12px; color: var(--ink-3);">2026-05-14 09:30</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ============================================================ -->
+<div class="section-header">
+  <span class="section-tag to-be">Part 2 — TO-BE</span>
+  <h2 class="doc-h2" style="margin-top: 4px;">統合後の AI Sales OS</h2>
+  <p class="section-intro">autoformpost (フォーム送信) と valorize-app (メール) を統合した将来形。サイドバーは階層化された "AI Sales OS" ナビ。各画面の右上バッジで「現状 / 拡張 / 新規」を区別。</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="doc-h2">画面 1 — ダッシュボード<span class="status-badge extended">拡張</span></h2>
+<p class="doc-h2-sub">ログイン直後のホーム。現状の UsageCard を multi-channel 対応に拡張 + 「次のアクション」パネル新設</p>
 
 <div class="screen">
   <aside class="sb">
@@ -484,8 +969,8 @@
 
 
 <!-- ============================================================ -->
-<h2 class="doc-h2">画面 2 — プレイグラウンド</h2>
-<p class="doc-h2-sub">提供ワイヤーの「メール生成ワークスペース」を踏襲。1 社向けに AI 出力を試作・検証 + チャネル切替を追加</p>
+<h2 class="doc-h2">画面 2 — プレイグラウンド<span class="status-badge new">新規</span></h2>
+<p class="doc-h2-sub">1 社向けに AI 出力を試作・検証する単発ビュー。現状の Quick Generate を発展。納得したらキャンペーンへ転送</p>
 
 <div class="screen">
   <aside class="sb">
@@ -613,8 +1098,8 @@
 
 
 <!-- ============================================================ -->
-<h2 class="doc-h2">画面 3 — キャンペーン詳細 (multi-channel)</h2>
-<p class="doc-h2-sub">本番のオーケストレーター。複数社 × 複数チャネルをひとつのキャンペーンで管理</p>
+<h2 class="doc-h2">画面 3 — キャンペーン詳細 (multi-channel)<span class="status-badge extended">拡張</span></h2>
+<p class="doc-h2-sub">現状の 2-step wizard (Draft Mode) にチャネル選択ステップを追加。AI 生成 → レビュー → 一括送信を multi-channel で並列実行</p>
 
 <div class="screen">
   <aside class="sb">
@@ -733,8 +1218,8 @@
 
 
 <!-- ============================================================ -->
-<h2 class="doc-h2">画面 4 — 受信トレイ</h2>
-<p class="doc-h2-sub">送信先からの返信・反響をチャネル横断で一元化。Captcha 検出も同じ画面で</p>
+<h2 class="doc-h2">画面 4 — 受信トレイ<span class="status-badge new">新規</span> <span class="status-badge roadmap">返信検知はロードマップ</span></h2>
+<p class="doc-h2-sub">既存の Summary タブ (open / click / bounce) を反響統合 UI に発展。<strong>返信検知は SendGrid Inbound Parse 連携が必要で Phase 2</strong>。Captcha 失敗は autoformpost の operator 連携で表示</p>
 
 <div class="screen">
   <aside class="sb">
@@ -823,8 +1308,8 @@
 
 
 <!-- ============================================================ -->
-<h2 class="doc-h2">画面 5 — AI ナレッジ (旧「自社情報学習」)</h2>
-<p class="doc-h2-sub">自社プロフィール / 商材 / 過去成功事例を AI に学習。メール生成 + フォーム入力値生成の両方で参照される</p>
+<h2 class="doc-h2">画面 5 — AI ナレッジ (旧「AIエージェント設定」)<span class="status-badge extended">拡張</span></h2>
+<p class="doc-h2-sub">現状の AIエージェント設定 (自社プロフィール / 商材) を再ブランド。フォーム入力値生成でも参照されるよう拡張</p>
 
 <div class="screen">
   <aside class="sb">
@@ -914,9 +1399,58 @@
 
 
 <!-- ============================================================ -->
-<h2 class="doc-h2">補足: 設計上の論点 / 命名変更 / フロー / 統合戦略</h2>
+<h2 class="doc-h2">補足: 設計上の論点 / 実装との差分 / 統合戦略</h2>
 
-<h3 class="doc-h3">A. ナビ命名 Before / After</h3>
+<h3 class="doc-h3">A. 現状実装 → 統合後 マッピング</h3>
+<table class="compare">
+  <thead><tr><th>領域</th><th>現状 (AS-IS)</th><th>統合後 (TO-BE)</th><th>変更の重さ</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>サイドバー</td>
+      <td class="before">4 項目 (ダッシュボード / キャンペーン / 顧客データ / AIエージェント設定)</td>
+      <td>"AI Sales OS" ブランド + 階層 (ホーム / ターゲット準備 / AI アプローチ / 営業対応)</td>
+      <td>中 (再構築だがコード変更は Sidebar.tsx のみ)</td>
+    </tr>
+    <tr>
+      <td>キャンペーン Draft Mode</td>
+      <td class="before">2-step wizard (ConfirmStep → GenerateStep) — メール固定</td>
+      <td>3-step (Confirm → <strong>チャネル選択</strong> → Generate) — multi-channel</td>
+      <td>中 (チャネル選択ステップ追加)</td>
+    </tr>
+    <tr>
+      <td>キャンペーン Ready Mode</td>
+      <td class="before">EmailList + EmailDetail (メールのみ)</td>
+      <td>同上 + フォーム送信用の <strong>FormDetail</strong> ペイン併設</td>
+      <td>大 (autoformpost と双方向連携が必要)</td>
+    </tr>
+    <tr>
+      <td>送信ダイアログ</td>
+      <td class="before">4-stage modal (メール特化)</td>
+      <td>同上 + チャネル別の不可件数表示 + Captcha 警告</td>
+      <td>小 (既存ダイアログ拡張)</td>
+    </tr>
+    <tr>
+      <td>Summary タブ</td>
+      <td class="before">open / click / bounce 統計 (Firestore tracking フィールド)</td>
+      <td>"受信トレイ" に発展 → 反響を企業単位で時系列表示</td>
+      <td>大 (返信検知は Inbound Parse 追加が必要、Phase 2)</td>
+    </tr>
+    <tr>
+      <td>AIエージェント設定</td>
+      <td class="before">自社情報 / 商材 を学習</td>
+      <td>"AI ナレッジ" に再ブランド + <strong>オペレータープロファイル</strong> 追加 (フォーム入力で使用)</td>
+      <td>小 (UI 文言 + 新フィールド追加)</td>
+    </tr>
+    <tr>
+      <td>Quick Generate (Dashboard CSV → enrich → generate)</td>
+      <td class="before">ダッシュボード内のインライン UI</td>
+      <td>"プレイグラウンド" 独立画面に移設 + チャネル切替 + テスト送信</td>
+      <td>中 (画面切り出し + 単発フォーム検証フロー追加)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 class="doc-h3">B. ナビ命名 Before / After</h3>
 <table class="compare">
   <thead><tr><th>区分</th><th>提供ワイヤー (Before)</th><th>提案 (After)</th><th>理由</th></tr></thead>
   <tbody>
@@ -930,13 +1464,13 @@
       <td>AI アプローチ</td>
       <td class="before">キャンペーン / <strong>メール生成</strong> / <strong>フォーム送信</strong></td>
       <td>キャンペーン / <strong>プレイグラウンド</strong></td>
-      <td>チャネル別ナビを廃止。チャネルはプレイグラウンド or キャンペーン詳細の中で選ぶ</td>
+      <td>チャネル別ナビは UI と実装の両方を二重化する。チャネルはキャンペーン内 or プレイグラウンド内で選ぶ方が自然</td>
     </tr>
     <tr>
       <td>営業対応 (4)</td>
       <td class="before">(中身未提示)</td>
       <td>受信トレイ / 送信状況 / Todo</td>
-      <td>反響処理の動線を明示</td>
+      <td>現状の Summary タブが「キャンペーン内」に閉じている → 反響を横断で見たいニーズに対応</td>
     </tr>
   </tbody>
 </table>
@@ -956,10 +1490,10 @@
 
 <h3 class="doc-h3">C. アーキテクチャ統合戦略</h3>
 <div class="note">
-<strong>A. 緩い連携</strong> — 両アプリ独立、UI 層だけ統合 (BFF / iframe)。短期で動かしやすいが UX に継ぎ目<br>
-<strong>B. データ統合</strong> — リード / キャンペーンを共通 DB に。メール / フォームは実行エンジンのみ独立。中長期 UX 良好だが移行コスト大<br>
-<strong>C. フルマージ</strong> — autoformpost のロジックを valorize-app に取り込み Postgres 廃止。Playwright 運用が valorize-app 側に増える<br><br>
-<strong>推奨</strong>: Phase 1 は A (緩連携) → Phase 2 で B (データ統合) へ移行
+<strong>A. 緩い連携</strong> — autoformpost を独立 Cloud Run のまま、valorize-app からは HTTP で呼ぶ (Basic Auth + operator token)。campaign messages 配下に <code>formSubmission</code> サブコレクションを置き、autoformpost 側の job ID を保持。Phase 1 推奨<br>
+<strong>B. データ統合</strong> — autoformpost の Neon Postgres をやめて Firestore に統一。リード / キャンペーン / 送信履歴を 1 つの DB で管理。フォーム実行エンジン (Playwright on Cloud Run) のみ独立。Phase 2 で検討<br>
+<strong>C. フルマージ</strong> — Playwright を Cloud Functions Gen 2 に取り込む案だが、ヘッドレスブラウザはメモリ要件が厳しく非推奨<br><br>
+<strong>推奨</strong>: Phase 1 = A、Phase 2 = B。autoformpost の HTTP I/F (`POST /jobs` / `GET /jobs/:id`) を契約として固定すれば移行コストは抑えられる
 </div>
 
 <h3 class="doc-h3">D. 未決事項</h3>
@@ -967,12 +1501,24 @@
   <thead><tr><th>論点</th><th>選択肢</th><th>影響度</th></tr></thead>
   <tbody>
     <tr><td>「プレイグラウンド」名称</td><td>プレイグラウンド / ワークスペース / 工房 / ラボ</td><td>低</td></tr>
-    <tr><td>営業対応の細分化粒度</td><td>3 つに分割 (受信/送信/Todo) vs 1 つにタブ統合</td><td>中</td></tr>
-    <tr><td>両方可リードの優先チャネル</td><td>メール優先 / フォーム優先 / ユーザー指定</td><td>中</td></tr>
-    <tr><td>autoformpost 統合戦略</td><td>A 緩連携 / B データ統合 / C フルマージ</td><td>大</td></tr>
-    <tr><td>Phase 1 のスコープ</td><td>ナビ刷新のみ / + multi-channel キャンペーン / + 受信トレイ統合</td><td>大</td></tr>
+    <tr><td>multi-channel Ready Mode のレイアウト</td><td>EmailList と FormList をタブで切替 / 1 リストにチャネルタグで混在</td><td>中 (実装難度に直結)</td></tr>
+    <tr><td>「両方可」リードの優先チャネル</td><td>メール優先 / フォーム優先 / ユーザー指定 (キャンペーン単位)</td><td>中</td></tr>
+    <tr><td>受信トレイの返信検知</td><td>SendGrid Inbound Parse 採用 (Phase 2) / 当面 open/click/bounce のみ (Phase 1)</td><td>大</td></tr>
+    <tr><td>Phase 1 のスコープ</td><td>(a) ナビ刷新のみ / (b) + multi-channel Draft / (c) + 反響統合</td><td>大</td></tr>
+    <tr><td>月次上限の chip 表示</td><td>ダッシュボードのみ / プレイグラウンド & キャンペーン Draft でも表示</td><td>小</td></tr>
   </tbody>
 </table>
+
+<h3 class="doc-h3">E. 段階的なロードマップ案</h3>
+<div class="flow-grid">
+  <div class="flow-step"><span class="n">PHASE 1.0</span><h4>サイドバー + ブランド刷新</h4><p>"AI Sales OS" ナビ階層化。バックエンド変更なし。1-2 週間</p></div>
+  <div class="flow-step"><span class="n">PHASE 1.5</span><h4>multi-channel Draft</h4><p>キャンペーン Draft にチャネル選択ステップ追加。autoformpost を HTTP 呼び出し。3-4 週間</p></div>
+</div>
+<div class="flow-arrow">↓</div>
+<div class="flow-grid">
+  <div class="flow-step"><span class="n">PHASE 2.0</span><h4>反響統合 (Inbox)</h4><p>SendGrid Inbound Parse 追加 + autoformpost Captcha 通知統合。4-6 週間</p></div>
+  <div class="flow-step"><span class="n">PHASE 2.5</span><h4>データ統合 (Neon → Firestore)</h4><p>autoformpost の永続化を Firestore に寄せる。データ移行スクリプト要。4-6 週間</p></div>
+</div>
 
 </div>
 </body>
